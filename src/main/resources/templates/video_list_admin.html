@@ -1,0 +1,19 @@
+<section xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{layout_admin}">
+<section layout:fragment="content">
+<h2>Videos (admin)</h2>
+<a th:href="@{/videos/add}">Add Video</a>
+<table>
+    <tr><th>ID</th><th>Title</th><th>Views</th><th>Actions</th></tr>
+    <tr th:each="v : ${videos}">
+        <td th:text="${v.videoId}"></td>
+        <td th:text="${v.title}"></td>
+        <td th:text="${v.views}"></td>
+        <td>
+            <a th:href="@{/videos/edit/{id}(id=${v.videoId})}">Edit</a>
+            <a th:href="@{/videos/delete/{id}(id=${v.videoId})}">Delete</a>
+        </td>
+    </tr>
+</table>
+</section>
+</section>
+

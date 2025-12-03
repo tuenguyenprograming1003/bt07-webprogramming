@@ -1,0 +1,36 @@
+<section xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{layout_admin}">
+<section layout:fragment="content">
+
+<form method="get">
+    <input type="text" name="keyword"
+           th:value="${keyword}" placeholder="Search title"/>
+    <button type="submit">🔍 Search</button>
+</form>
+
+<table>
+<tr>
+    <th>ID</th><th>Title</th><th>Views</th><th>Action</th>
+</tr>
+
+<tr th:each="v : ${page.content}">
+    <td th:text="${v.videoId}"></td>
+    <td th:text="${v.title}"></td>
+    <td th:text="${v.views}"></td>
+    <td>
+        <a th:href="@{/videos/edit/{id}(id=${v.videoId})}">✏ Edit</a>
+        <a th:href="@{/videos/delete/{id}(id=${v.videoId})}">🗑 Delete</a>
+    </td>
+</tr>
+</table>
+
+<div>
+<span>Page:</span>
+<span th:each="i : ${#numbers.sequence(0, page.totalPages-1)}">
+    <a th:href="@{/videos(keyword=${keyword}, page=${i})}" th:text="${i+1}"></a>
+</span>
+</div>
+
+<a th:href="@{/videos/add}">➕ Add New Video</a>
+
+</section>
+</section>

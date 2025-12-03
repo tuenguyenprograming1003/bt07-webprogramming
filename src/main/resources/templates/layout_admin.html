@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Admin - Video CRUD</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/modern-normalize/modern-normalize.css"/>
+    <style>
+        header { display:flex; align-items:center; gap:1rem; }
+        header img { width:64px; height:64px; border-radius:50%; }
+        nav a { margin-right: .5rem; }
+        footer { text-align:center; margin-top:1rem; }
+    </style>
+</head>
+<body>
+<header>
+    <img th:src="@{/images/student.jpg}" alt="student"/>
+    <div>
+        <h1>Admin Panel</h1>
+        <div>Student: Nguyen Le Duc Tue Tue (MSSV: 2311065)</div>
+    </div>
+    <nav style="margin-left:auto;">
+        <a th:href="@{/videos}">Videos</a> |
+        <a th:href="@{/categories}">Categories</a> |
+        <a th:href="@{/users}">Users</a>
+    </nav>
+</header>
+
+<main>
+    <div th:insert="~{::content}"></div>
+</main>
+
+<footer>
+    <hr/>
+    <p>Made by Tue Nguyen - Student project</p>
+</footer>
+</body>
+</html>

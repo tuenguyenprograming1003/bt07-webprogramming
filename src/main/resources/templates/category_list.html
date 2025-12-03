@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
+<head>
+    <title>Category List</title>
+</head>
+<body>
+
+<section layout:decorate="~{layout_admin}">
+    <section layout:fragment="content">
+        <h2>Categories</h2>
+        <a th:href="@{/categories/add}">Add Category</a>
+        <table>
+            <tr><th>ID</th><th>Name</th><th>Actions</th></tr>
+            <tr th:each="c : ${categories}">
+                <td th:text="${c.categoryId}"></td>
+                <td th:text="${c.categoryname}"></td>
+                <td>
+                    <a th:href="@{/categories/edit/{id}(id=${c.categoryId})}">Edit</a>
+                    <a th:href="@{/categories/delete/{id}(id=${c.categoryId})}">Delete</a>
+                </td>
+            </tr>
+        </table>
+    </section>
+</section>
+
+</body>
+</html>

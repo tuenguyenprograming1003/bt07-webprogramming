@@ -1,0 +1,19 @@
+<section xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{layout_admin}">
+<section layout:fragment="content">
+    <h2>Users</h2>
+    <a th:href="@{/users/add}">Add User</a>
+    <table>
+        <tr><th>Username</th><th>Fullname</th><th>Email</th><th>Actions</th></tr>
+        <tr th:each="u : ${users}">
+            <td th:text="${u.username}"></td>
+            <td th:text="${u.fullname}"></td>
+            <td th:text="${u.email}"></td>
+            <td>
+                <a th:href="@{/users/edit/{id}(id=${u.username})}">Edit</a>
+                <a th:href="@{/users/delete/{id}(id=${u.username})}">Delete</a>
+            </td>
+        </tr>
+    </table>
+</section>
+</section>
+
